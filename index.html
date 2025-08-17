@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bat Ball Stump Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 50px;
+      color: #222;
+      font-size: 2rem;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      margin: 15px;
+      padding: 15px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      background-color: #3e8e41;
+      transform: scale(0.95);
+    }
+
+    #result {
+      margin-top: 40px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+    
+  <h1>🏏 Bat Ball Stump Game</h1>
+
+  <div class="buttons">
+    <button id="bat">Bat</button>
+    <button id="ball">Ball</button>
+    <button id="stump">Stump</button>
+  </div>
+
+  <p id="result">Make your choice!</p>
+
+  <script>
+    function playGame(userChoice) {
+      let randomNumber = Math.random() * 3;
+      let computerChoice = 
+        randomNumber <= 1 ? "bat" : randomNumber <= 2 ? "ball" : "stump";
+
+      let resultMessage;
+      if (userChoice === "bat") {
+       resultMessage = computerChoice === "ball" ? "✅ You won!" :
+                         computerChoice === "bat" ? "🤝 It's a tie!" : "💻 Computer won!";
+       } 
+       else if (userChoice === "ball")
+       {
+        resultMessage = computerChoice === "ball" ? "🤝 It's a tie!" :
+                        computerChoice === "bat" ? "💻 Computer won!" : "✅ You won!";
+       } 
+       else 
+       {
+        resultMessage = computerChoice === "ball" ? "💻 Computer won!" :
+                        computerChoice === "bat" ? "✅ You won!" : "🤝 It's a tie!";
+       }
+
+      // ✅ DOM Manipulation: update result on page
+      document.getElementById("result").innerHTML =
+        `You chose <b>${userChoice}</b>, Computer chose <b>${computerChoice}</b>. <br><br> ${resultMessage}`;
+    }
+
+    // Event handling
+    document.getElementById("bat").addEventListener("click", () => playGame("bat"));
+    document.getElementById("ball").addEventListener("click", () => playGame("ball"));
+    document.getElementById("stump").addEventListener("click", () => playGame("stump"));
+  </script>
+
+</body>
+</html>
